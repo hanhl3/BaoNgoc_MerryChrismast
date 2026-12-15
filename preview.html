@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#0e2233" />
+  <title>Giáng Sinh Gửi Bảo Ngọc</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎄</text></svg>" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Pacifico&family=Quicksand:wght@400;500;600;700&display=swap" media="print" onload="this.media='all'" />
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Pacifico&family=Quicksand:wght@400;500;600;700&display=swap" /></noscript>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Bầu trời đêm + tuyết rơi -->
+  <canvas id="snow" aria-hidden="true"></canvas>
+
+  <!-- Dây đèn nhấp nháy -->
+  <div id="lights" aria-hidden="true"></div>
+
+  <!-- Nút bật/tắt nhạc -->
+  <button id="music-btn" type="button" aria-pressed="false" title="Bật/Tắt nhạc Giáng sinh">🎵</button>
+
+  <!-- Gợi ý bật nhạc (xuất hiện nếu chưa tương tác) -->
+  <div id="music-hint" class="music-hint" hidden>Chạm vào màn hình để bật nhạc 🎵</div>
+
+  <!-- Overlay bật nhạc — bắt buộc tương tác lần đầu (chặn autoplay) -->
+  <div id="music-overlay" class="music-overlay" role="dialog" aria-modal="true" aria-label="Bật nhạc Giáng sinh">
+    <div class="music-overlay-content">
+      <span class="music-overlay-icon" aria-hidden="true">🎄</span>
+      <h2>Giáng Sinh Gửi Bảo Ngọc</h2>
+      <p>Nhấn vào màn hình bất kỳ để bật nhạc &amp; bắt đầu 🎵</p>
+      <button id="music-overlay-btn" type="button" class="btn-primary">Gett goo -></button>
+    </div>
+  </div>
+
+  <main class="scene">
+    <!-- Cây thông Noel -->
+    <div class="tree" aria-hidden="true">
+      <span class="star">⭐</span>
+      <span class="tier t1">🌲</span>
+      <span class="bulb b1"></span>
+      <span class="bulb b2"></span>
+      <span class="bulb b3"></span>
+      <span class="bulb b4"></span>
+      <span class="bulb b5"></span>
+      <span class="bulb b6"></span>
+
+      <!-- Polaroid treo cây thông -->
+      <figure class="polaroid p1" data-caption="Noel vui vẻ cùng any nhé 🎄" data-wish="Chúc năm sau còn nhiều Noel vui vẻ hơn nữa nha! 🎄✨">
+        <img src="image.jpg" alt="Kỷ niệm 1" loading="lazy" />
+        <figcaption>Noel vui vẻ🎄</figcaption>
+        <span class="pin"></span>
+        <span class="string"></span>
+      </figure>
+      <figure class="polaroid p2" data-caption="Cười tươi như nắng đông ☀️" data-wish="Nụ cười này làm ấm cả hội bạn bè lạnh giá. ❄️😄">
+        <img src="img2.jpg" alt="Kỷ niệm 2" loading="lazy" />
+        <figcaption>Cười tươi như nắng đông ☀️</figcaption>
+        <span class="pin"></span>
+        <span class="string"></span>
+      </figure>
+      <figure class="polaroid p3" data-caption="Tụ tập cuối năm 🌟" data-wish="Bro! 🌟🤝">
+        <img src="img3.jpg" alt="Kỷ niệm 3" loading="lazy" />
+        <figcaption>Tụ tập cuối năm 🌟</figcaption>
+        <span class="pin"></span>
+        <span class="string"></span>
+      </figure>
+      <figure class="polaroid p4" data-caption="Quà nhỏ, tình bạn lớn 🎁" data-wish="Không cần quà đắt, chỉ cần bọn mình vui cùng nhau. 🎁🤗">
+        <img src="img4.jpg" alt="Kỷ niệm 4" loading="lazy" />
+        <figcaption>Quà nhỏ, tình bạn lớn 🎁</figcaption>
+        <span class="pin"></span>
+        <span class="string"></span>
+      </figure>
+      <figure class="polaroid p5" data-caption="Năm mới cùng cười đùa 👣" data-wish="Cùng bước vào năm mới full niềm vui, ít lo toan nha! 👣🎉">
+        <img src="img5.jpg" alt="Kỷ niệm 5" loading="lazy" />
+        <figcaption>Năm mới cùng cười đùa 👣</figcaption>
+        <span class="pin"></span>
+        <span class="string"></span>
+      </figure>
+    </div>
+
+    <p class="eyebrow">🎄 24 · 12 · Giáng sinh an lành 🎄</p>
+
+    <h1 class="title">Gửi <span class="name">Bảo Ngọc</span></h1>
+
+    <p id="typewriter" class="typed" aria-label="Chúc mừng Giáng sinh, Bảo Ngọc!"></p>
+
+    <!-- Hộp quà bí mật -->
+    <section class="gift-area">
+      <p class="gift-hint">Có một món quà nhỏ đang chờ bạn…<br />chạm vào hộp quà để mở nhé! 👀</p>
+      <button id="gift" class="gift" type="button" aria-label="Mở món quà bí mật">🎁</button>
+    </section>
+
+    <!-- Lá thư hiện ra sau khi mở quà -->
+    <section id="letter" class="letter" hidden>
+      <h2>Merry Christmas, Bảo Ngọc! 🎄</h2>
+      <p>
+        Một món quà nhỏ gửi đến Ngọc nhé!!!
+      </p>
+      <p>
+        Chúc Ngọc một mùa Giáng sinh thật ấm áp: có người thương bên cạnh, có món
+        ngon trong bụng, và có một nụ cười còn to hơn cây thông này nữa! 🎅
+      </p>
+      <p>
+        Năm mới dịu dàng và may mắn nhé — mọi điều bạn mong đều sẽ gõ cửa đúng hẹn. ✨
+      </p>
+      <p class="sign">— Từ một người bạn rất quý bạn 💌</p>
+      <p id="ps-note" class="ps-note" hidden>
+        P/s: Ê cái ni nên để người yêu của Ngọc gửi là good chóppp luôn kkkk 🎄✨
+      </p>
+    </section>
+
+    <footer class="foot">❄️ ══════ ❄️ ══════ ❄️</footer>
+  </main>
+
+  <!-- Confetti / trái tim bay -->
+  <canvas id="fx" aria-hidden="true"></canvas>
+
+  <!-- Màn hai: sao băng + lời nhắn bất ngờ -->
+  <div id="shooting-star" hidden aria-hidden="true"></div>
+  <div id="second-surprise" class="ribbon" role="status" hidden>
+    Pssst… Bảo Ngọc ơi, còn một điều nữa nè — chạm vào đây! 🎁
+  </div>
+
+  <!-- Modal phóng to Polaroid -->
+  <dialog id="photo-modal" class="modal" aria-modal="true" aria-label="Kỷ niệm Giáng sinh">
+    <button class="modal-close" aria-label="Đóng">✕</button>
+    <figure class="modal-content">
+      <img id="modal-img" src="" alt="" />
+      <figcaption id="modal-caption"></figcaption>
+      <p id="modal-wish" class="modal-wish"></p>
+    </figure>
+  </dialog>
+
+  <script src="script.js"></script>
+</body>
+</html>
